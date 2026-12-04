@@ -5,6 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Daffa Abrar</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // PWA hanya untuk panel admin: manifest dan service worker tidak dipasang di halaman publik
+      (function () {
+        var p = location.pathname
+        if (p !== '/admin' && p.indexOf('/admin/') !== 0) return
+        function add(rel, href) {
+          var l = document.createElement('link')
+          l.rel = rel
+          l.href = href
+          document.head.appendChild(l)
+        }
+        add('manifest', '/pwa/manifest.json')
+        add('apple-touch-icon', '/pwa/apple-touch-icon.png')
+        var m = document.createElement('meta')
+        m.name = 'theme-color'
+        m.content = '#18181B'
+        document.head.appendChild(m)
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin' })
+          })
+        }
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist+Mono:wght@400;500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
