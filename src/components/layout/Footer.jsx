@@ -7,6 +7,8 @@ const links = [
   ['#stack', 'Keahlian'],
 ]
 
+const linkClass = 'inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-4 hover:text-accent hover:underline'
+
 export default function Footer() {
   return (
     <footer className="container-page">
@@ -14,10 +16,14 @@ export default function Footer() {
         <p className="lg:flex-1 lg:text-left">© {new Date().getFullYear()} {profile.name} • {profile.campus}</p>
         <nav aria-label="Navigasi footer" className="flex flex-wrap justify-center gap-x-3">
           {links.map(([href, label]) => (
-            <a key={href} href={href} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-4 hover:text-accent hover:underline">
+            <a key={href} href={href} className={linkClass}>
               {label}
             </a>
           ))}
+          <a href="https://daffachronicle.vercel.app/" target="_blank" rel="noopener noreferrer" className={`chronicle-foot ${linkClass} gap-1`}>
+            Chronicle
+            <span className="chronicle-arrow" aria-hidden="true">↗</span>
+          </a>
         </nav>
         <p className="lg:flex-1 lg:text-right">{profile.location}</p>
       </div>

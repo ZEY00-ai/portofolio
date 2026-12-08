@@ -7,6 +7,7 @@ import SkillsTab from "./tabs/SkillsTab.jsx";
 import CategoriesTab from "./tabs/CategoriesTab.jsx";
 import SettingsTab from "./tabs/SettingsTab.jsx";
 import BackgroundTab from "./tabs/BackgroundTab.jsx";
+import ChronicleTab from "./tabs/ChronicleTab.jsx";
 
 const tabs = {
   Ringkasan: Overview,
@@ -16,6 +17,7 @@ const tabs = {
   "Pesan Masuk": MessagesTab,
   Pengaturan: SettingsTab,
   "Pengalaman & Pendidikan": BackgroundTab,
+  "Chronicle (2006–sekarang)": ChronicleTab,
 };
 
 export default function AdminDashboard({ email }) {

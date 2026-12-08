@@ -43,11 +43,16 @@ const icons = {
       <path d="M8 11v6M8 7.500v.01M12 17v-6m0 2.500c0-3.500 5-3.500 5 0V17" />
     </>
   ),
-  discord: <path d="M4 5h16v11H11l-5 4v-4H4zM9 10.500v.01M15 10.500v.01" />,
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" />
+    </>
+  ),
 };
 
 const linkClass =
-  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded underline decoration-[#38BDF8] decoration-2 underline-offset-4 hover:text-accent hover:decoration-[#F472B6]";
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded underline decoration-[#38BDF8] decoration-2 underline-offset-4 hover:text-accent hover:decoration-[#F472B6] motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // Kotak kecil di empat sudut bingkai judul
 const handle = "absolute h-2.5 w-2.5 border border-ink bg-white";
@@ -70,7 +75,7 @@ function Icon({ name }) {
 }
 
 export default function Hero() {
-  const { isOpen, heroStatus, github, discord } = useSettings();
+  const { isOpen, heroStatus, github } = useSettings();
   const socials = [
     { icon: "github", href: github, label: github.replace(/^https?:\/\//, "") },
     { icon: "website", href: profile.website, label: profile.websiteLabel },
@@ -131,10 +136,22 @@ export default function Hero() {
 
           {/* Judul: bingkai bounding box dengan kotak kecil di sudut */}
           <div className="relative mb-7 max-w-full border border-ink px-4 pb-7 pt-10">
-            <span aria-hidden="true" className={`${handle} -left-[5px] -top-[5px]`} />
-            <span aria-hidden="true" className={`${handle} -right-[5px] -top-[5px]`} />
-            <span aria-hidden="true" className={`${handle} -bottom-[5px] -left-[5px]`} />
-            <span aria-hidden="true" className={`${handle} -bottom-[5px] -right-[5px]`} />
+            <span
+              aria-hidden="true"
+              className={`${handle} -left-[5px] -top-[5px]`}
+            />
+            <span
+              aria-hidden="true"
+              className={`${handle} -right-[5px] -top-[5px]`}
+            />
+            <span
+              aria-hidden="true"
+              className={`${handle} -bottom-[5px] -left-[5px]`}
+            />
+            <span
+              aria-hidden="true"
+              className={`${handle} -bottom-[5px] -right-[5px]`}
+            />
 
             <h1 className="relative font-display text-6xl uppercase leading-none tracking-wide sm:text-8xl">
               <span className="absolute -left-1 -top-8 z-10 -rotate-6 font-script text-4xl normal-case tracking-normal sm:text-6xl">
@@ -172,7 +189,7 @@ export default function Hero() {
             {profile.tagline}
           </p>
 
-          <div className="mb-4">
+          <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-4">
             <SelectionBox>
               <a
                 href="#kontak"
@@ -186,28 +203,38 @@ export default function Hero() {
                 </span>
               </a>
             </SelectionBox>
+
+            <a
+              href="https://daffachronicle.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn chronicle-btn chronicle-foot"
+            >
+              <Icon name="calendar" />
+              My Journey
+              <span className="chronicle-arrow" aria-hidden="true">
+                ↗
+              </span>
+              <span className="sr-only">(buka di tab baru)</span>
+            </a>
           </div>
 
-          <div className="flex flex-wrap gap-x-5 font-mono text-[13px] sm:text-sm">
+          <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] sm:text-sm">
             {socials.map((s) => (
               <a
                 key={s.icon}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={linkClass}
+                className={`chronicle-foot ${linkClass}`}
               >
                 <Icon name={s.icon} />
-                {s.label} ↗
+                <span>{s.label}</span>
+                <span className="chronicle-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             ))}
-            <a
-              href="#kontak"
-              aria-label={`Discord: ${discord}, lihat di bagian kontak`}
-              className={linkClass}
-            >
-              <Icon name="discord" />
-            </a>
           </div>
         </div>
 

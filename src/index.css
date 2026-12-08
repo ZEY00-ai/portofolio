@@ -123,3 +123,86 @@
   .folder:hover .folder-body, .folder:focus-visible .folder-body { translate: 0 -6px; scale: 1.1; }
   .folder:active .folder-body { scale: 0.96; }
 }
+
+/* ===== Tautan Daffa Chronicle ===== */
+.chronicle-link {
+  display: flex;
+  max-width: 32rem;
+  margin-inline: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid #18181B;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 3px 3px 0 #18181B;
+}
+
+.chronicle-arrow {
+  display: inline-block;
+}
+
+@media (hover: hover) {
+  .chronicle-link:hover {
+    box-shadow: 5px 5px 0 #2563EB;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chronicle-link,
+  .chronicle-arrow {
+    transition:
+      translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chronicle-link:focus-visible .chronicle-arrow,
+  .chronicle-foot:focus-visible .chronicle-arrow {
+    translate: 2px -2px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chronicle-link:hover {
+    translate: 0 -2px;
+  }
+
+  .chronicle-link:hover .chronicle-arrow,
+  .chronicle-foot:hover .chronicle-arrow {
+    translate: 2px -2px;
+  }
+}
+
+/* ===== Tombol sekunder Chronicle (Beranda) ===== */
+.chronicle-btn {
+  padding-block: calc(0.75rem - 1px); /* kompensasi border, tinggi tetap 44px */
+  border: 1px solid #18181B;
+  background: #fff;
+  color: #18181B;
+  transition: none;
+}
+
+@media (hover: hover) {
+  .chronicle-btn:hover {
+    box-shadow: 3px 3px 0 #2563EB;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chronicle-btn {
+    transition:
+      translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chronicle-btn:focus-visible {
+    translate: 0 -2px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chronicle-btn:hover {
+    translate: 0 -2px;
+  }
+}
