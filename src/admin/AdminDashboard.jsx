@@ -5,6 +5,8 @@ import Overview from "./tabs/Overview.jsx";
 import ProjectsTab from "./tabs/ProjectsTab.jsx";
 import SkillsTab from "./tabs/SkillsTab.jsx";
 import CategoriesTab from "./tabs/CategoriesTab.jsx";
+import CertificatesTab from "./tabs/CertificatesTab.jsx";
+import CertificateCategoriesTab from "./tabs/CertificateCategoriesTab.jsx";
 import SettingsTab from "./tabs/SettingsTab.jsx";
 import BackgroundTab from "./tabs/BackgroundTab.jsx";
 import ChronicleTab from "./tabs/ChronicleTab.jsx";
@@ -13,6 +15,8 @@ const tabs = {
   Ringkasan: Overview,
   "Kelola Proyek": ProjectsTab,
   Kategori: CategoriesTab,
+  Sertifikat: CertificatesTab,
+  "Kategori Sertifikat": CertificateCategoriesTab,
   "Keahlian & Stack": SkillsTab,
   "Pesan Masuk": MessagesTab,
   Pengaturan: SettingsTab,

@@ -5,6 +5,7 @@ const links = [
   { id: "tentang", label: "Tentang" },
   { id: "proyek", label: "Proyek" },
   { id: "keahlian", label: "Keahlian" },
+  { id: "sertifikat", label: "Sertifikat" },
   { id: "kontak", label: "Kontak" },
 ];
 

@@ -5,6 +5,7 @@ const links = [
   ['#tentang', 'Tentang'],
   ['#proyek', 'Proyek'],
   ['#keahlian', 'Keahlian'],
+  ['#sertifikat', 'Sertifikat'],
 ]
 
 const linkClass = 'inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-4 hover:text-accent hover:underline dark:hover:text-zinc-200'
