@@ -98,12 +98,12 @@ export default function Splash() {
     <div
       aria-hidden="true"
       onAnimationEnd={(e) => e.animationName === 'splash-out' && setVisible(false)}
-      className="splash paper-grain fixed inset-0 z-[60] flex items-center justify-center overflow-hidden border-b-2 border-ink bg-paper"
+      className="splash paper-grain fixed inset-0 z-[60] flex items-center justify-center overflow-hidden border-b-2 border-ink bg-paper dark:border-white/15 dark:bg-[#0a0a0b]"
     >
       <style>{css}</style>
 
       {/* Bingkai aksen tipis dengan sudut kotak kecil */}
-      <div className="absolute inset-3 border border-ink/25 sm:inset-5">
+      <div className="absolute inset-3 border border-ink/25 sm:inset-5 dark:border-white/15">
         <span className={`${corner} -left-1 -top-1`} />
         <span className={`${corner} -right-1 -top-1`} />
         <span className={`${corner} -bottom-1 -left-1`} />
@@ -111,22 +111,22 @@ export default function Splash() {
       </div>
 
       <div className="splash-content flex flex-col items-center gap-4 px-6 text-center">
-        <p className="splash-badge rounded border-2 border-ink bg-peach-folder px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider">
+        <p className="splash-badge rounded border-2 border-ink bg-peach-folder px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-ink dark:border-amber-400/30 dark:bg-amber-500/15 dark:font-medium dark:tracking-widest dark:text-amber-300">
           Daffa Abrar • 2026
         </p>
 
         <div className="relative">
-          <h1 className="splash-title font-script text-6xl leading-tight sm:text-8xl">Portfolio Daffa</h1>
+          <h1 className="splash-title font-script text-6xl leading-tight sm:text-8xl dark:text-zinc-100">Portfolio Daffa</h1>
           <svg className="absolute -bottom-1 left-0 h-3 w-full" viewBox="0 0 200 12" preserveAspectRatio="none" fill="none" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round">
             <path className="splash-line" pathLength="1" d="M3 8C50 2 130 2 197 6" />
           </svg>
         </div>
 
         <div className="splash-progress mt-4 flex items-center gap-3">
-          <div className="h-[2px] w-40 overflow-hidden bg-ink/15 sm:w-56">
-            <div ref={bar} className="h-full w-full origin-left bg-ink" style={{ transform: 'scaleX(0)' }} />
+          <div className="h-[2px] w-40 overflow-hidden bg-ink/15 sm:w-56 dark:bg-zinc-800">
+            <div ref={bar} className="h-full w-full origin-left bg-ink dark:bg-amber-500" style={{ transform: 'scaleX(0)' }} />
           </div>
-          <span ref={num} className="w-10 text-left font-mono text-[11px] tabular-nums">0%</span>
+          <span ref={num} className="w-10 text-left font-mono text-[11px] tabular-nums dark:text-zinc-300">0%</span>
         </div>
       </div>
     </div>

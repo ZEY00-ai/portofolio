@@ -30,15 +30,15 @@ export default function PortraitCard() {
         </svg>
       </div>
 
-      <div className="rounded-xl border-2 border-ink bg-white p-3 shadow-[6px_6px_0_#18181B]">
+      <div className="rounded-xl border-2 border-ink bg-white p-3 shadow-[6px_6px_0_#18181B] dark:shadow-[6px_6px_0_rgb(255_255_255/0.18)]">
         <SpotlightPhoto sources={profile.photos} alt={`Potret ${profile.name}`} className="photo-frame h-64 w-full rounded-lg border border-line sm:h-[min(46svh,380px)]" />
         <div className="flex items-center justify-between gap-2 px-1 pt-3">
           <div className="min-w-0">
             <p className="font-bold uppercase tracking-wide">{profile.name}</p>
             <p className="font-mono text-xs text-muted">Politeknik Negeri Padang • D3 Sistem Informasi</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-[#DBEAFE] px-2.5 py-1 font-mono text-xs transition hover:-translate-y-0.5 hover:bg-[#A3E635] motion-reduce:transition-none">
-            <span className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_6px_2px_#4ADE80]" />
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-[#DBEAFE] px-2.5 py-1 font-mono text-xs font-medium text-ink transition hover:-translate-y-0.5 hover:bg-[#A3E635] motion-reduce:transition-none dark:!border-emerald-500/30 dark:bg-emerald-950/90 dark:text-emerald-300 dark:hover:bg-lime-400 dark:hover:text-zinc-950">
+            <span className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_6px_2px_#4ADE80] motion-safe:animate-pulse dark:bg-emerald-400" />
             2026
           </span>
         </div>

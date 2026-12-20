@@ -55,7 +55,8 @@ const linkClass =
   "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded underline decoration-[#38BDF8] decoration-2 underline-offset-4 hover:text-accent hover:decoration-[#F472B6] motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 // Kotak kecil di empat sudut bingkai judul
-const handle = "absolute h-2.5 w-2.5 border border-ink bg-white";
+const handle =
+  "absolute h-2.5 w-2.5 border border-ink bg-white dark:border-zinc-400";
 
 function Icon({ name }) {
   return (
@@ -81,6 +82,7 @@ export default function Hero() {
     { icon: "website", href: profile.website, label: profile.websiteLabel },
     { icon: "linkedin", href: profile.linkedin, label: "LinkedIn" },
   ].filter((s) => s.href);
+
   return (
     <section
       id="beranda"
@@ -96,22 +98,26 @@ export default function Hero() {
         strokeWidth="1.5"
       >
         <path
+          className="dark:opacity-60"
           d="M-20 120C180 40 300 180 480 70"
           stroke="#38BDF8"
           vectorEffect="non-scaling-stroke"
         />
         <path
+          className="dark:opacity-60"
           d="M900 760c140-110 300 20 560-120"
           stroke="#FB923C"
           vectorEffect="non-scaling-stroke"
         />
         <path
+          className="dark:stroke-white"
           d="M40 700h220M40 712h140"
           stroke="#18181B"
           opacity="0.2"
           vectorEffect="non-scaling-stroke"
         />
         <path
+          className="dark:opacity-30"
           d="M1300 60l60 60M1360 60l-60 60"
           stroke="#F472B6"
           vectorEffect="non-scaling-stroke"
@@ -135,7 +141,7 @@ export default function Hero() {
           </p>
 
           {/* Judul: bingkai bounding box dengan kotak kecil di sudut */}
-          <div className="relative mb-7 max-w-full border border-ink px-4 pb-7 pt-10">
+          <div className="relative mb-7 max-w-full border border-ink px-4 pb-7 pt-10 dark:border-white/20">
             <span
               aria-hidden="true"
               className={`${handle} -left-[5px] -top-[5px]`}

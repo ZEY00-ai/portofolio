@@ -12,15 +12,36 @@ const links = [
 const spring =
   "motion-safe:duration-[420ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]";
 
+// Ambil tema tersimpan, kalau belum ada ikut pengaturan perangkat
+function getInitialTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved) return saved;
+  } catch {}
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("beranda");
   const [menuW, setMenuW] = useState(0);
+  const [theme, setTheme] = useState(getInitialTheme);
   const ref = useRef(null);
   const toggleRef = useRef(null);
   const rowRef = useRef(null);
   const pointer = useRef("");
   const current = links.find((link) => link.id === active);
+  const isDark = theme === "dark";
+
+  // Pasang class "dark" di <html> dan simpan pilihannya
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {}
+  }, [theme]);
 
   // Ukur lebar asli baris menu, supaya lebar kotak bisa dianimasikan dalam px
   useEffect(() => {
@@ -81,12 +102,12 @@ export default function Navbar() {
           setOpen(false)
         }
         style={{ width: open && menuW ? menuW + 24 : 256 }}
-        className={`pointer-events-auto relative max-w-[95vw] overflow-hidden rounded-[28px] bg-ink text-white shadow-lg motion-safe:transition-[width,padding] ${spring} ${
+        className={`pointer-events-auto relative max-w-[95vw] overflow-hidden rounded-[28px] bg-ink text-white shadow-lg motion-safe:transition-[width,padding] dark:bg-neutral-900 dark:ring-1 dark:ring-white/15 ${spring} ${
           open ? "p-3" : "p-1.5"
         }`}
       >
-        {/* Baris atas: DA, judul, titik status / tombol tutup (semua 36px, satu garis tengah) */}
-        <div className="flex items-center justify-between">
+        {/* Baris atas: DA, judul, tombol tema, tombol tutup */}
+        <div className="flex items-center justify-between gap-1">
           <button
             ref={toggleRef}
             type="button"
@@ -94,10 +115,14 @@ export default function Navbar() {
             onClick={handleToggle}
             aria-expanded={open}
             aria-controls="island-menu"
-            className="flex h-9 flex-1 items-center justify-between focus-visible:-outline-offset-2"
+            className="flex h-9 min-w-0 flex-1 items-center justify-between focus-visible:-outline-offset-2"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white font-mono text-xs text-ink">
+            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white font-mono text-xs text-ink">
               DA
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-ink bg-[#4ADE80] motion-safe:animate-pulse dark:border-neutral-900"
+              />
             </span>
             <span
               key={open ? "navigasi" : active}
@@ -105,15 +130,34 @@ export default function Navbar() {
             >
               {open ? "Navigasi" : current?.label}
             </span>
-            {!open && (
-              <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center"
-                aria-hidden="true"
-              >
-                <span className="h-2 w-2 rounded-full bg-[#4ADE80] motion-safe:animate-pulse" />
-              </span>
-            )}
             <span className="sr-only">Menu navigasi</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            aria-label={isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 focus-visible:-outline-offset-2"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {isDark ? (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </>
+              ) : (
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              )}
+            </svg>
           </button>
 
           {open && (

@@ -28,7 +28,7 @@ export default function Projects() {
       <div className="container-page">
         <div className="mb-6 text-center">
           <p className="eyebrow">Karya & Arsitektur Sistem</p>
-          <h2 className="font-display text-3xl uppercase tracking-wide sm:text-5xl">My Work Includes</h2>
+          <h2 className="font-display text-3xl uppercase tracking-wide sm:text-5xl dark:text-zinc-50">My Work Includes</h2>
         </div>
 
         <div role="group" aria-label="Filter proyek" className="mb-8 flex flex-wrap justify-center gap-2">
@@ -39,7 +39,9 @@ export default function Projects() {
               aria-pressed={filter === c.id}
               onClick={() => setFilter(c.id)}
               className={`min-h-11 min-w-11 rounded border px-4 py-2 text-xs font-semibold transition-colors ${
-                filter === c.id ? 'border-ink bg-ink text-white' : 'border-line bg-white text-muted hover:text-ink'
+                filter === c.id
+                  ? 'border-ink bg-ink text-white dark:!border-zinc-100 dark:!bg-zinc-100 dark:!text-zinc-950'
+                  : 'border-line bg-white text-muted hover:text-ink dark:hover:!border-zinc-500 dark:hover:!text-zinc-100'
               }`}
             >
               {c.label}

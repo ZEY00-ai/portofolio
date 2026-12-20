@@ -6,7 +6,7 @@ import Reveal from "../../ui/Reveal.jsx";
 import ContactForm from "./ContactForm.jsx";
 
 const chip =
-  "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded border-2 border-ink px-3 py-2 text-sm font-semibold text-ink transition hover:shadow-[3px_3px_0_#18181B] motion-safe:hover:-translate-y-0.5";
+  "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded border-2 border-ink px-3 py-2 text-sm font-semibold text-ink !text-zinc-950 transition hover:shadow-[3px_3px_0_#18181B] motion-safe:hover:-translate-y-0.5 dark:hover:shadow-[3px_3px_0_rgb(255_255_255/0.25)]";
 
 function CopyButton({ value, label, done, className }) {
   const [message, setMessage] = useState("");
@@ -46,7 +46,7 @@ function CopyButton({ value, label, done, className }) {
         role="status"
         className={
           message
-            ? "w-full break-all text-sm font-semibold text-green-800"
+            ? "w-full break-all text-sm font-semibold text-green-800 dark:text-green-400"
             : "sr-only"
         }
       >
@@ -62,10 +62,10 @@ export default function Contact() {
   return (
     <section id="kontak" className="screen !pb-0">
       <div className="container-page flex flex-1 items-center pb-8">
-        <Reveal className="grid w-full grid-cols-1 gap-8 rounded-xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_#18181B] md:grid-cols-2 md:gap-10 md:p-8">
+        <Reveal className="grid w-full grid-cols-1 gap-8 rounded-xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_#18181B] md:grid-cols-2 md:gap-10 md:p-8 dark:shadow-[6px_6px_0_rgb(255_255_255/0.18)]">
           <div className="min-w-0">
             <p
-              className={`mb-4 inline-flex items-center gap-2 rounded-2xl border-2 border-ink px-3 py-1.5 text-[13px] font-semibold ${isOpen ? "bg-lime-folder" : "bg-soft"} ${isOpen === null ? "invisible" : ""}`}
+              className={`mb-4 inline-flex items-center gap-2 rounded-2xl border-2 border-ink px-3 py-1.5 text-[13px] font-semibold ${isOpen ? "bg-lime-folder !text-zinc-950" : "bg-soft"} ${isOpen === null ? "invisible" : ""}`}
             >
               <span
                 className={`h-2.5 w-2.5 shrink-0 rounded-full ${isOpen ? "bg-green-500 shadow-[0_0_8px_2px_#22C55E]" : "bg-zinc-500"}`}
@@ -75,7 +75,7 @@ export default function Contact() {
                 : "Sedang tidak membuka kolaborasi"}
             </p>
             <p className="eyebrow">Terhubung & Kolaborasi</p>
-            <h2 className="mb-3 break-words font-display text-3xl uppercase sm:text-4xl">
+            <h2 className="mb-3 break-words font-display text-3xl uppercase sm:text-4xl dark:text-zinc-100">
               Mari Berdiskusi tentang Sistem & Kode
             </h2>
             <p className="mb-6 hidden leading-7 text-muted sm:block">

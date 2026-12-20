@@ -48,7 +48,7 @@ const asExperience = (r) => ({
 })
 
 const card = 'h-full rounded-lg border border-line bg-white p-4'
-const cardTitle = 'eyebrow font-semibold text-zinc-700'
+const cardTitle = 'eyebrow font-semibold text-zinc-700 dark:text-zinc-200'
 
 function Terminal() {
   const [command, setCommand] = useState('whoami')
@@ -56,9 +56,11 @@ function Terminal() {
   return (
     <div className="p-4 font-mono text-xs">
       <div aria-live="polite" className="min-h-40 leading-6">
-        <p className="break-all text-[#A3E635]">daffa@pnp:~$ <span className="text-white">{command}</span></p>
+        <p className="break-all text-[#A3E635]">
+          daffa@pnp:~$ <span className="font-medium text-zinc-100">{command}</span>
+        </p>
         {commands[command].map((line) => <p key={line} className="text-zinc-300">{line}</p>)}
-        <span aria-hidden="true" className="inline-block h-4 w-2 bg-white motion-safe:animate-pulse" />
+        <span aria-hidden="true" className="inline-block h-4 w-2 bg-[#fff] motion-safe:animate-pulse dark:bg-lime-400" />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {Object.keys(commands).map((name) => (
@@ -68,7 +70,9 @@ function Terminal() {
             aria-pressed={command === name}
             onClick={() => setCommand(name)}
             className={`min-h-11 min-w-11 rounded border px-3 ${
-              command === name ? 'border-white bg-white text-ink' : 'border-zinc-700 text-zinc-300 hover:border-white'
+              command === name
+                ? 'border-[#fff] bg-[#fff] font-semibold text-zinc-950 dark:border-zinc-100 dark:bg-zinc-100'
+                : 'border-zinc-700 text-zinc-300 hover:border-white dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-200'
             }`}
           >
             {name}
@@ -96,7 +100,7 @@ function FocusCard() {
             aria-label={`${f.percent}% ${f.label}`}
             onClick={() => setSelected(f.id)}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setSelected(f.id)}
-            className={`h-11 min-w-11 font-mono text-xs font-semibold focus-visible:-outline-offset-4 ${f.color} ${selected === f.id ? '' : 'opacity-50'}`}
+            className={`h-11 min-w-11 font-mono text-xs font-semibold focus-visible:-outline-offset-4 dark:text-zinc-950 ${f.color} ${selected === f.id ? '' : 'opacity-50'}`}
           >
             {f.percent}%
           </button>
@@ -140,7 +144,9 @@ function BackgroundCard() {
               aria-pressed={showing === id}
               onClick={() => setTab(id)}
               className={`min-h-11 min-w-11 rounded border px-3 font-mono text-xs ${
-                showing === id ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'
+                showing === id
+                  ? 'border-ink bg-ink text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                  : 'border-line hover:border-ink dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-200'
               }`}
             >
               {label}
@@ -169,20 +175,20 @@ export default function About() {
     <section id="tentang" className="screen">
       <div className="container-page grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <Reveal className="min-w-0 lg:col-span-5">
-          <div className="rounded-xl bg-ink shadow-[6px_6px_0_#D4D4D8]">
+          <div className="rounded-xl bg-ink shadow-[6px_6px_0_#D4D4D8] dark:border dark:border-white/10 dark:bg-[#111114] dark:shadow-[0_16px_40px_rgb(0_0_0/0.5)]">
             <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
               <div className="flex gap-2" aria-hidden="true">
                 <span className="h-3 w-3 rounded-full bg-red-500" />
                 <span className="h-3 w-3 rounded-full bg-amber-500" />
                 <span className="h-3 w-3 rounded-full bg-green-500" />
               </div>
-              <span className="font-mono text-xs text-zinc-300">{profile.websiteLabel}</span>
+              <span className="font-mono text-xs text-zinc-300 dark:text-zinc-400">{profile.websiteLabel}</span>
               <span className="w-8" />
             </div>
             <Terminal />
             <div className="mx-4 flex flex-wrap justify-between gap-2 border-t border-zinc-800 py-3 font-mono text-xs">
-              <span className="text-zinc-300">PSDKU Tanah Datar</span>
-              <span className="text-lime-folder">System Builder</span>
+              <span className="text-zinc-300 dark:text-zinc-400">PSDKU Tanah Datar</span>
+              <span className="text-lime-folder dark:text-lime-400">System Builder</span>
             </div>
           </div>
         </Reveal>
@@ -203,9 +209,9 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={0.24}>
-            <ul className="flex flex-wrap gap-1 rounded-lg bg-ink p-2 font-mono text-xs uppercase tracking-wider text-white">
+            <ul className="flex flex-wrap gap-1 rounded-lg bg-ink p-2 font-mono text-xs uppercase tracking-wider text-white dark:gap-2 dark:rounded-xl dark:border dark:border-white/[0.08] dark:bg-[#121215] dark:text-zinc-200">
               {profile.highlights.map((tech, i) => (
-                <li key={tech} className="flex min-h-11 items-center gap-2 rounded px-2.5 hover:bg-white/10 hover:shadow-[0_0_12px_rgb(255_255_255/0.35)] motion-safe:transition motion-safe:hover:-translate-y-1">
+                <li key={tech} className="flex min-h-11 items-center gap-2 rounded px-2.5 hover:bg-white/10 hover:shadow-[0_0_12px_rgb(255_255_255/0.35)] motion-safe:transition motion-safe:hover:-translate-y-1 dark:rounded-lg dark:border dark:border-white/[0.06] dark:bg-white/[0.03] dark:px-3 dark:hover:border-white/20 dark:hover:shadow-none">
                   <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dots[i % dots.length]}`} />
                   {tech}
                 </li>
