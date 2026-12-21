@@ -337,3 +337,36 @@ html.dark main :has(> .hero-cta) {
 }
 
 html.dark main .NAMA_CLASS { color: #09090b; font-weight: 600; }
+
+/* ===== Perpindahan tema: ripple lingkaran (View Transitions) ===== */
+/* Matikan fade bawaan browser; clip-path dianimasikan dari useTheme.js */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Tema lama di bawah, tema baru di atas yang "membuka" lewat lingkaran */
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ===== Perpindahan tema: ripple lingkaran (View Transitions) ===== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

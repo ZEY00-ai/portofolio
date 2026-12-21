@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "../../hooks/useTheme";
 
 const links = [
   { id: "beranda", label: "Beranda" },
@@ -13,36 +14,18 @@ const links = [
 const spring =
   "motion-safe:duration-[420ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-// Ambil tema tersimpan, kalau belum ada ikut pengaturan perangkat
-function getInitialTheme() {
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved) return saved;
-  } catch {}
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("beranda");
   const [menuW, setMenuW] = useState(0);
-  const [theme, setTheme] = useState(getInitialTheme);
+  // Tema + ripple lingkaran ada di hooks/useTheme.js
+  const { theme, toggleTheme } = useTheme();
   const ref = useRef(null);
   const toggleRef = useRef(null);
   const rowRef = useRef(null);
   const pointer = useRef("");
   const current = links.find((link) => link.id === active);
   const isDark = theme === "dark";
-
-  // Pasang class "dark" di <html> dan simpan pilihannya
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {}
-  }, [theme]);
 
   // Ukur lebar asli baris menu, supaya lebar kotak bisa dianimasikan dalam px
   useEffect(() => {
@@ -134,15 +117,17 @@ export default function Navbar() {
             <span className="sr-only">Menu navigasi</span>
           </button>
 
+          {/* Tombol tema: onClick={toggleTheme} meneruskan event klik, jadi ripple keluar dari titik klik */}
           <button
             type="button"
-            onClick={() => setTheme(isDark ? "light" : "dark")}
+            onClick={toggleTheme}
             aria-label={isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 focus-visible:-outline-offset-2"
+            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 focus-visible:-outline-offset-2"
           >
+            {/* Bulan sabit: tampil di mode terang (aksi: ke gelap), berputar keluar di mode gelap */}
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4"
+              className="absolute inset-0 m-auto h-4 w-4 rotate-0 scale-100 motion-safe:transition-transform motion-safe:duration-300 dark:-rotate-90 dark:scale-0"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -150,14 +135,21 @@ export default function Navbar() {
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              {isDark ? (
-                <>
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-                </>
-              ) : (
-                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-              )}
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            {/* Matahari: tersembunyi di mode terang, berputar masuk di mode gelap (aksi: ke terang) */}
+            <svg
+              viewBox="0 0 24 24"
+              className="absolute inset-0 m-auto h-4 w-4 rotate-90 scale-0 motion-safe:transition-transform motion-safe:duration-300 dark:rotate-0 dark:scale-100"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
             </svg>
           </button>
 
