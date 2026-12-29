@@ -21,7 +21,7 @@ export default function PhotoLoading({ sources, children }) {
         }),
     )
 
-    Promise.all(requests)
+    Promise.any(requests)
       .then(() => active && setStatus('done'))
       .catch(() => active && setStatus('error'))
 
