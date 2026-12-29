@@ -370,3 +370,22 @@ html.dark main .NAMA_CLASS { color: #09090b; font-weight: 600; }
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+.orbit-path {
+  position: absolute; left: 50%; translate: -50% -50%;
+  border-radius: 50%; pointer-events: none;
+  border: 1px dashed rgb(161 161 170 / 0.5);
+}
+.orbit-path-front { clip-path: inset(50% 0 0 0); }
+
+.orbit-slot {
+  position: absolute; left: 50%; width: 0; height: 0;
+  display: grid; place-content: center; place-items: center;
+}
+.orbit-slot > * {
+  position: relative !important; inset: auto !important;
+  transition: scale 200ms ease;
+}
+.orbit-slot > *:hover, .orbit-slot > *:focus-visible {
+  scale: 1.2; filter: drop-shadow(0 0 10px rgb(163 230 53 / 0.6));
+}
